@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: MIT
+// Copyright (c) 2026 The driver-dynamixel authors
 /**
  * @file fuzz_dynamixel.cpp
  * @brief Fuzz target: the driver over a bus of simulated servos whose behaviour

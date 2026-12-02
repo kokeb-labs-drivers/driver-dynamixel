@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: MIT
+// Copyright (c) 2026 The driver-dynamixel authors
 /**
  * @file host_dynamixel_port.hpp
  * @brief The host port: the driver's UART hooks over a simulated servo bus, so the example runs on

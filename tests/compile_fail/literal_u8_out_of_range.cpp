@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: MIT
+// Copyright (c) 2026 The driver-dynamixel authors
 /**
  * @file literal_u8_out_of_range.cpp
  * @brief Must NOT compile: 0x100 does not fit `uint8_t`, so the `_u8` literal is rejected at build
