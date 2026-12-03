@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: MIT
+// Copyright (c) 2026 The driver-dynamixel authors
 /**
  * @file fuzz_scan.cpp
  * @brief Fuzz target: the reply parser, over raw bytes the fuzzer puts on the receive line.

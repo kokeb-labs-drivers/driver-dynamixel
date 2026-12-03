@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: MIT
+// Copyright (c) 2026 The driver-dynamixel authors
 /**
  * @file test_protocol.cpp
  * @brief The packet layer: CRC and checksum against the e-Manual's examples and an independent

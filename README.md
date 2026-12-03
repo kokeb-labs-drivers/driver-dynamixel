@@ -11,6 +11,7 @@ C++20 driver for the ROBOTIS DYNAMIXEL servo protocols 1.0 and 2.0 over a half-d
 [![CI](https://github.com/kokeb-labs-drivers/driver-dynamixel/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/kokeb-labs-drivers/driver-dynamixel/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue)](LICENSE)
 [![C++20](https://img.shields.io/badge/C%2B%2B-20-informational)](docs/installation.md#requirements)
+[![Hardware: H0](https://img.shields.io/badge/hardware-H0%20host%20model-lightgrey)](docs/testing.md#on-hardware)
 
 **Documentation: [`docs/`](docs/index.md)**, with the API reference built by Doxygen ([how](docs/api-reference.md)).
 The site at <https://kokeb-labs-drivers.github.io/driver-dynamixel/> opens when the repository is public.

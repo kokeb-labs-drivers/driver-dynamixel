@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: MIT
+// Copyright (c) 2026 The driver-dynamixel authors
 /**
  * @file test_boundaries.cpp
  * @brief The edges of every check: the exact limits of arguments and buffers, which timeout each

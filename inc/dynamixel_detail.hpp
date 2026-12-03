@@ -25,7 +25,21 @@ namespace dynamixel::detail {
  * @brief Reached only when a `_u8`, `_u16` or `_u32` literal does not fit its type: it is never
  * defined and not `constexpr`, so the constant evaluation fails and the build names it.
  */
+#if defined(__clang__) && (__clang_major__ < 14)
+// Clang 13, the declared compiler floor, does not evaluate a call of a consteval function that is
+// an argument in a template member, and then fails to link. On that compiler the literal operators
+// are constexpr: a value that does not fit is still a compile error wherever the literal is a
+// constant expression, and traps where it is not.
+inline void LiteralOutOfRange() noexcept {
+  __builtin_trap();
+}
+/// The keyword of the literal operators below: `constexpr` here.
+#define DYNAMIXEL_LITERAL_EVAL constexpr
+#else
 void LiteralOutOfRange() noexcept;
+/// The keyword of the literal operators below: `consteval` here.
+#define DYNAMIXEL_LITERAL_EVAL consteval
+#endif
 
 /// Returned by `LiteralDigit()` for a character that is no digit.
 inline constexpr std::uint64_t kNotADigit = 99U;
@@ -48,7 +62,7 @@ inline constexpr std::array<char, 2> kBinMarks{'b', 'B'};
  * @param c The character.
  * @return Its value, or `kNotADigit`.
  */
-consteval std::uint64_t LiteralDigit(char c) noexcept {
+DYNAMIXEL_LITERAL_EVAL std::uint64_t LiteralDigit(char c) noexcept {
   const auto* const lower = std::find(kLowerDigits.begin(), kLowerDigits.end(), c);
   if (lower != kLowerDigits.end()) {
     return static_cast<std::uint64_t>(lower - kLowerDigits.begin());
@@ -65,7 +79,7 @@ consteval std::uint64_t LiteralDigit(char c) noexcept {
  * @param c The character after the `0`.
  * @return 16 for `x` or `X`, 2 for `b` or `B`, 0 for any other character (an octal literal).
  */
-consteval std::uint64_t LiteralPrefixBase(char c) noexcept {
+DYNAMIXEL_LITERAL_EVAL std::uint64_t LiteralPrefixBase(char c) noexcept {
   if (std::find(kHexMarks.begin(), kHexMarks.end(), c) != kHexMarks.end()) {
     return 16U;
   }
@@ -83,7 +97,7 @@ consteval std::uint64_t LiteralPrefixBase(char c) noexcept {
  * @return The value; a literal larger than `maximum` does not compile.
  */
 template <char... Digits>
-consteval std::uint64_t RawLiteralValue(std::uint64_t maximum) noexcept {
+DYNAMIXEL_LITERAL_EVAL std::uint64_t RawLiteralValue(std::uint64_t maximum) noexcept {
   constexpr std::array<char, sizeof...(Digits)> kText{Digits...};
   std::uint64_t base = 10U;
   std::size_t first = 0U;
@@ -123,7 +137,7 @@ namespace dynamixel::inline literals {
  * @return The literal's value as `uint8_t`.
  */
 template <char... Digits>
-consteval std::uint8_t operator""_u8() noexcept {
+DYNAMIXEL_LITERAL_EVAL std::uint8_t operator""_u8() noexcept {
   return static_cast<std::uint8_t>(
       detail::RawLiteralValue<Digits...>(std::numeric_limits<std::uint8_t>::max()));
 }
@@ -134,7 +148,7 @@ consteval std::uint8_t operator""_u8() noexcept {
  * @return The literal's value as `uint16_t`.
  */
 template <char... Digits>
-consteval std::uint16_t operator""_u16() noexcept {
+DYNAMIXEL_LITERAL_EVAL std::uint16_t operator""_u16() noexcept {
   return static_cast<std::uint16_t>(
       detail::RawLiteralValue<Digits...>(std::numeric_limits<std::uint16_t>::max()));
 }
@@ -146,10 +160,11 @@ consteval std::uint16_t operator""_u16() noexcept {
  * @return The literal's value as `uint32_t`.
  */
 template <char... Digits>
-consteval std::uint32_t operator""_u32() noexcept {
+DYNAMIXEL_LITERAL_EVAL std::uint32_t operator""_u32() noexcept {
   return static_cast<std::uint32_t>(
       detail::RawLiteralValue<Digits...>(std::numeric_limits<std::uint32_t>::max()));
 }
+#undef DYNAMIXEL_LITERAL_EVAL
 
 } // namespace dynamixel::inline literals
 

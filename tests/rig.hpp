@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: MIT
+// Copyright (c) 2026 The driver-dynamixel authors
 /**
  * @file rig.hpp
  * @brief Test fixture: a mock bus, its port and a driver on it.

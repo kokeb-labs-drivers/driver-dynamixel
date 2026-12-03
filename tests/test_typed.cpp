@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: MIT
+// Copyright (c) 2026 The driver-dynamixel authors
 /**
  * @file test_typed.cpp
  * @brief The typed register API, feedback, ID and baud changes, status return level, and a port

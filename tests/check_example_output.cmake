@@ -1,3 +1,5 @@
+# SPDX-License-Identifier: MIT
+# Copyright (c) 2026 The driver-dynamixel authors
 # Runs the host example and compares its output with examples/host/expected_output.txt.
 # Usage: cmake -DEXE=<binary> -DEXPECTED=<file> -P check_example_output.cmake
 execute_process(COMMAND ${EXE} OUTPUT_VARIABLE actual RESULT_VARIABLE code)

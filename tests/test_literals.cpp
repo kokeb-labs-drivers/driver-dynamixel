@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: MIT
+// Copyright (c) 2026 The driver-dynamixel authors
 /**
  * @file test_literals.cpp
  * @brief The `_u8`, `_u16` and `_u32` literals: every notation, the digit separator and the largest

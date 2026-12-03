@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: MIT
+// Copyright (c) 2026 The driver-dynamixel authors
 /**
  * @file set_baud_narrowed.cpp
  * @brief Must NOT compile: a SetBaudRate hook with a narrower parameter would truncate the bit

@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: MIT
+// Copyright (c) 2026 The driver-dynamixel authors
 /**
  * @file test_boundaries_more.cpp
  * @brief Boundary tests, second file: the survivors of the independent mutation run (stuffing,

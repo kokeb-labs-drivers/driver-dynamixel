@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: MIT
+// Copyright (c) 2026 The driver-dynamixel authors
 /**
  * @file test_model.cpp
  * @brief Configuration checks, the control-table catalogue and the error names.

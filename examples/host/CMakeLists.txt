@@ -1,3 +1,5 @@
+# SPDX-License-Identifier: MIT
+# Copyright (c) 2026 The driver-dynamixel authors
 # =============================================================================
 # DYNAMIXEL driver: host example (any PC, no hardware)
 # =============================================================================

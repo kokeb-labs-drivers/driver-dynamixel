@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: MIT
+// Copyright (c) 2026 The driver-dynamixel authors
 /**
  * @file dynamixel_basic_example.cpp
  * @brief Find the servos on the bus and log the feedback of each twice a second. The torque stays

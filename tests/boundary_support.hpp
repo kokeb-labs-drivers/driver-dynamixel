@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: MIT
+// Copyright (c) 2026 The driver-dynamixel authors
 /**
  * @file boundary_support.hpp
  * @brief Helpers shared by the boundary test files: a probing port, replies built by hand and a
