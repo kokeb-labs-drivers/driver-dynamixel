@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: MIT
-// Copyright (c) 2026 The driver-dynamixel authors
+// Copyright (c) 2026 Kokeb Labs
 /**
  * @file esp32_dynamixel_port.hpp
  * @brief ESP-IDF port for the DYNAMIXEL driver: the UART driver in RS-485 half-duplex mode (the RTS

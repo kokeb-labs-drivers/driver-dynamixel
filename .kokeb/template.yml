@@ -12,7 +12,7 @@ description: "C++20 driver for the ROBOTIS DYNAMIXEL servo protocols 1.0 and 2.0
 include_root: null
 org: "kokeb-labs-drivers"
 repo: "driver-dynamixel"
-author: "The driver-dynamixel authors"
+author: "Kokeb Labs"
 license: "MIT"
 datasheet: "https://emanual.robotis.com/docs/en/dxl/protocol2/"
 platforms: [host, esp32]

@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: MIT
-// Copyright (c) 2026 The driver-dynamixel authors
+// Copyright (c) 2026 Kokeb Labs
 /**
  * @file test_driver.cpp
  * @brief Lifecycle, discovery, raw read and write, reply rules by Status Return Level, reset and

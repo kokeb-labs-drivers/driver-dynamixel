@@ -1,5 +1,5 @@
 # SPDX-License-Identifier: MIT
-# Copyright (c) 2026 The driver-dynamixel authors
+# Copyright (c) 2026 Kokeb Labs
 # DYNAMIXEL ESP32 examples: main component. The app source comes from app_config.yml through build_app.sh.
 if(NOT DEFINED APP_TYPE)
     if(CMAKE_CURRENT_SOURCE_DIR STREQUAL CMAKE_SOURCE_DIR)

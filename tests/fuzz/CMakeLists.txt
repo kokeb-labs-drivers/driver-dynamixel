@@ -1,5 +1,5 @@
 # SPDX-License-Identifier: MIT
-# Copyright (c) 2026 The driver-dynamixel authors
+# Copyright (c) 2026 Kokeb Labs
 # =============================================================================
 # Fuzz targets (docs/testing.md, "Fuzz tests")
 # =============================================================================

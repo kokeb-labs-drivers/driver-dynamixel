@@ -2,7 +2,7 @@
 /**
  * @file dynamixel.hpp
  * @brief DYNAMIXEL driver: the one header to include.
- * @copyright Copyright (c) 2026 The driver-dynamixel authors. SPDX-License-Identifier: MIT
+ * @copyright Copyright (c) 2026 Kokeb Labs. SPDX-License-Identifier: MIT
  *
  * @details
  * `dynamixel::DYNAMIXEL<Port>` is the bus master of a DYNAMIXEL servo bus: protocol 1.0 or 2.0 over a

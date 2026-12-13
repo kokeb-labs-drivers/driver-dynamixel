@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: MIT
-// Copyright (c) 2026 The driver-dynamixel authors
+// Copyright (c) 2026 Kokeb Labs
 /**
  * @file mock_servo_bus.hpp
  * @brief A model of a DYNAMIXEL bus that shares no code with the driver: its own CRC, its own

@@ -1,7 +1,7 @@
 /**
  * @file dynamixel.ipp
  * @brief Implementation of `dynamixel::DYNAMIXEL`; included at the end of `inc/dynamixel.hpp`.
- * @copyright Copyright (c) 2026 The driver-dynamixel authors. SPDX-License-Identifier: MIT
+ * @copyright Copyright (c) 2026 Kokeb Labs. SPDX-License-Identifier: MIT
  */
 #ifndef DYNAMIXEL_IPP
 #define DYNAMIXEL_IPP

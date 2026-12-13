@@ -2,7 +2,7 @@
  * @file dynamixel_protocol.hpp
  * @brief The packet layer of DYNAMIXEL protocols 1.0 and 2.0: CRC-16, checksum, byte stuffing, the
  * frame writer, the receive scanner and register value coding. Pure functions, no I/O.
- * @copyright Copyright (c) 2026 The driver-dynamixel authors. SPDX-License-Identifier: MIT
+ * @copyright Copyright (c) 2026 Kokeb Labs. SPDX-License-Identifier: MIT
  *
  * @details
  * Protocol 2.0 packet: `FF FF FD 00 | ID | LEN_L LEN_H | INST | PARAM... | CRC_L CRC_H`; `LEN`
