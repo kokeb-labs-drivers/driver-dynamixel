@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: MIT
-// Copyright (c) 2026 The driver-dynamixel authors
+// Copyright (c) 2026 Kokeb Labs
 /**
  * @file main.cpp
  * @brief The DYNAMIXEL driver on your PC: find the servos on a simulated bus, move one and read the

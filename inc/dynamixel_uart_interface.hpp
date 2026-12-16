@@ -3,7 +3,7 @@
  * @file dynamixel_uart_interface.hpp
  * @brief The UART port of the DYNAMIXEL driver: the CRTP base, the `UartPort` concept and the line
  * requirements.
- * @copyright Copyright (c) 2026 The driver-dynamixel authors. SPDX-License-Identifier: MIT
+ * @copyright Copyright (c) 2026 Kokeb Labs. SPDX-License-Identifier: MIT
  *
  * @details
  * The driver never calls an SDK. It calls hooks on a class you derive from

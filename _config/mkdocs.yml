@@ -15,7 +15,7 @@ site_name: DYNAMIXEL Driver
 site_description: >-
   C++20 driver for the ROBOTIS DYNAMIXEL servo protocols 1.0 and 2.0 over a half-duplex UART.
 repo_url: https://github.com/kokeb-labs-drivers/driver-dynamixel
-copyright: Copyright (c) 2026 The driver-dynamixel authors
+copyright: Copyright (c) 2026 Kokeb Labs
 docs_dir: ../docs
 # Repository knowledge pages, managed by the template: read in the repository, linked from the skills, not in the site.
 not_in_nav: |

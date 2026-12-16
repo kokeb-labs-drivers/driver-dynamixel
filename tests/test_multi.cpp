@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: MIT
-// Copyright (c) 2026 The driver-dynamixel authors
+// Copyright (c) 2026 Kokeb Labs
 /**
  * @file test_multi.cpp
  * @brief Broadcast ping, ID scan, Sync and Bulk read and write, the fast replies, per-device

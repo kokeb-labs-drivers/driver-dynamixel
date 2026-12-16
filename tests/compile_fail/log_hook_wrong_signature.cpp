@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: MIT
-// Copyright (c) 2026 The driver-dynamixel authors
+// Copyright (c) 2026 Kokeb Labs
 /**
  * @file log_hook_wrong_signature.cpp
  * @brief Must NOT compile: an optional hook with the wrong signature is rejected, not ignored.

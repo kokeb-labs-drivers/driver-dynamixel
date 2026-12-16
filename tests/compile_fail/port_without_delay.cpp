@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: MIT
-// Copyright (c) 2026 The driver-dynamixel authors
+// Copyright (c) 2026 Kokeb Labs
 /**
  * @file port_without_delay.cpp
  * @brief Must NOT compile: the reboot and baud change waits need the port's DelayUs().

@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: MIT
-// Copyright (c) 2026 The driver-dynamixel authors
+// Copyright (c) 2026 Kokeb Labs
 /**
  * @file test_faults.cpp
  * @brief Reply validity, resynchronisation, retries, line faults, echo, port failures, alert

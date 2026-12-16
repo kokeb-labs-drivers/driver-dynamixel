@@ -1,7 +1,7 @@
 /**
  * @file dynamixel_tables.hpp
  * @brief Control tables of the DYNAMIXEL servo families, the model catalogue and the unit scales.
- * @copyright Copyright (c) 2026 The driver-dynamixel authors. SPDX-License-Identifier: MIT
+ * @copyright Copyright (c) 2026 Kokeb Labs. SPDX-License-Identifier: MIT
  *
  * @details
  * One logical register name (`Reg`) maps to an address, a size and a decoding in every family that

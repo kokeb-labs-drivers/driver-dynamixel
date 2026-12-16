@@ -2,7 +2,7 @@
  * @file dynamixel_types.hpp
  * @brief Public types of the DYNAMIXEL driver: errors, `Result<T>`, protocol enumerations, replies,
  * statistics and the configuration.
- * @copyright Copyright (c) 2026 The driver-dynamixel authors. SPDX-License-Identifier: MIT
+ * @copyright Copyright (c) 2026 Kokeb Labs. SPDX-License-Identifier: MIT
  *
  * @details
  * Everything here is plain data with no platform dependency, so handlers, tests and tools can
