@@ -1214,8 +1214,8 @@ an enumerator, the baud rate or a timeout is outside its range, a wait is above 
 <p><code>CheckedConfig</code> does not compile for an invalid value, so a wrong number stops the build and not the first call.</p>
 <h2 id="kconfig">Kconfig<a class="headerlink" href="#kconfig" title="Permanent link">&para;</a></h2>
 <p>Under ESP-IDF, <code>idf.py menuconfig</code> shows <strong>DYNAMIXEL servo bus</strong> when the driver is a component of the project
-(<a href="../installation/">Installation</a>); the menu is <a href="https://github.com/kokeb-labs-drivers/driver-dynamixel/blob/bae899221c7fdba730697124bd5f594e3d97212a/_config/Kconfig"><code>_config/Kconfig</code></a>. The options reach the code
-only through <a href="https://github.com/kokeb-labs-drivers/driver-dynamixel/blob/bae899221c7fdba730697124bd5f594e3d97212a/inc/dynamixel_kconfig.hpp"><code>inc/dynamixel_kconfig.hpp</code></a>, never through a driver signature:</p>
+(<a href="../installation/">Installation</a>); the menu is <a href="https://github.com/kokeb-labs-drivers/driver-dynamixel/blob/b615160d09f1f7ee0cd032d0ab17ec5cd5c411c4/_config/Kconfig"><code>_config/Kconfig</code></a>. The options reach the code
+only through <a href="https://github.com/kokeb-labs-drivers/driver-dynamixel/blob/b615160d09f1f7ee0cd032d0ab17ec5cd5c411c4/inc/dynamixel_kconfig.hpp"><code>inc/dynamixel_kconfig.hpp</code></a>, never through a driver signature:</p>
 <div class="language-cpp highlight"><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="n">dynamixel</span><span class="o">::</span><span class="n">Error</span><span class="w"> </span><span class="nf">StartFromMenuconfig</span><span class="p">(</span><span class="n">MyPort</span><span class="o">&amp;</span><span class="w"> </span><span class="n">port</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
 </span><span id="__span-2-2"><a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a><span class="w">  </span><span class="k">static</span><span class="w"> </span><span class="n">dynamixel</span><span class="o">::</span><span class="n">DYNAMIXEL</span><span class="o">&lt;</span><span class="n">MyPort</span><span class="o">&gt;</span><span class="w"> </span><span class="n">servos</span><span class="p">(</span><span class="n">port</span><span class="p">,</span><span class="w"> </span><span class="n">dynamixel</span><span class="o">::</span><span class="n">KconfigDefaults</span><span class="p">());</span>
 </span><span id="__span-2-3"><a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a><span class="w">  </span><span class="k">return</span><span class="w"> </span><span class="n">servos</span><span class="p">.</span><span class="n">EnsureInitialized</span><span class="p">().</span><span class="n">error</span><span class="p">;</span>
@@ -1357,7 +1357,7 @@ register, <code>ChangeBusBaud()</code> moves the UART, waits <code>baud_change_w
     
   </nav>
   
-    <div class="md-copyright__highlight">Copyright (c) 2026 The driver-dynamixel authors</div>
+    <div class="md-copyright__highlight">Copyright (c) 2026 Kokeb Labs</div>
   
 </div>
       
