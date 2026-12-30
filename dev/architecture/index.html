@@ -76,7 +76,7 @@
 
 
     
-  <link rel="stylesheet" href="../assets/kokeb/kokeb.css">
+  <link rel="stylesheet" href="../assets/kokeb/kokeb.css"><link rel="stylesheet" href="../assets/kokeb/kb-learn.css">
 
     
       
@@ -1051,7 +1051,7 @@ including why there is no non-blocking API.</p>
 <details class="kb-figure-desc">
 <summary>Figure description and sources</summary>
 <p>Top to bottom, each arrow is a call. Your application calls one object, whose public calls are listed from the umbrella header in inc/. The core turns each call into register reads and writes and hands them to the port contract (the CRTP base in inc/*_interface.hpp), which forwards them, at compile time, to the hooks of the port class you write; your port moves the bytes on the bus. The notes on the right say which layers stay the same on every MCU and which one you write. A library without a port contract has only the first two layers.</p>
-<p>Drawn from: <a href="https://github.com/kokeb-labs-drivers/driver-dynamixel/blob/9c5eba8285fa2bddb81da953b474c16c52c13a14/inc/dynamixel.hpp"><code>inc/dynamixel.hpp</code></a> <code>public calls</code>; <a href="https://github.com/kokeb-labs-drivers/driver-dynamixel/blob/9c5eba8285fa2bddb81da953b474c16c52c13a14/inc/dynamixel_uart_interface.hpp"><code>inc/dynamixel_uart_interface.hpp</code></a> <code>UartInterface</code>; figure module <a href="https://github.com/kokeb-labs-drivers/driver-dynamixel/blob/9c5eba8285fa2bddb81da953b474c16c52c13a14/docs/diagrams/figures/driver-layers.py"><code>docs/diagrams/figures/driver-layers.py</code></a>.</p>
+<p>Drawn from: <a href="https://github.com/kokeb-labs-drivers/driver-dynamixel/blob/cf3beab08f17d6e2c1a871cb691707e715580427/inc/dynamixel.hpp"><code>inc/dynamixel.hpp</code></a> <code>public calls</code>; <a href="https://github.com/kokeb-labs-drivers/driver-dynamixel/blob/cf3beab08f17d6e2c1a871cb691707e715580427/inc/dynamixel_uart_interface.hpp"><code>inc/dynamixel_uart_interface.hpp</code></a> <code>UartInterface</code>; figure module <a href="https://github.com/kokeb-labs-drivers/driver-dynamixel/blob/cf3beab08f17d6e2c1a871cb691707e715580427/docs/diagrams/figures/driver-layers.py"><code>docs/diagrams/figures/driver-layers.py</code></a>.</p>
 </details>
 <h2 id="layers">Layers<a class="headerlink" href="#layers" title="Permanent link">&para;</a></h2>
 <table>
@@ -1065,27 +1065,27 @@ including why there is no non-blocking API.</p>
 <tbody>
 <tr>
 <td>Core</td>
-<td><a href="https://github.com/kokeb-labs-drivers/driver-dynamixel/blob/9c5eba8285fa2bddb81da953b474c16c52c13a14/inc/dynamixel.hpp"><code>inc/dynamixel.hpp</code></a>, <a href="https://github.com/kokeb-labs-drivers/driver-dynamixel/blob/9c5eba8285fa2bddb81da953b474c16c52c13a14/src/dynamixel.ipp"><code>src/dynamixel.ipp</code></a></td>
+<td><a href="https://github.com/kokeb-labs-drivers/driver-dynamixel/blob/cf3beab08f17d6e2c1a871cb691707e715580427/inc/dynamixel.hpp"><code>inc/dynamixel.hpp</code></a>, <a href="https://github.com/kokeb-labs-drivers/driver-dynamixel/blob/cf3beab08f17d6e2c1a871cb691707e715580427/src/dynamixel.ipp"><code>src/dynamixel.ipp</code></a></td>
 <td>Lifecycle, transactions, retries, Sync, Bulk and Fast reads, typed registers, the safe stop</td>
 </tr>
 <tr>
 <td>Protocol</td>
-<td><a href="https://github.com/kokeb-labs-drivers/driver-dynamixel/blob/9c5eba8285fa2bddb81da953b474c16c52c13a14/inc/dynamixel_protocol.hpp"><code>inc/dynamixel_protocol.hpp</code></a></td>
+<td><a href="https://github.com/kokeb-labs-drivers/driver-dynamixel/blob/cf3beab08f17d6e2c1a871cb691707e715580427/inc/dynamixel_protocol.hpp"><code>inc/dynamixel_protocol.hpp</code></a></td>
 <td>Packet builder (<code>FrameWriter</code>), byte stuffing, CRC-16, checksum, the reply search (<code>Scan</code>), the Fast packet parts</td>
 </tr>
 <tr>
 <td>Control tables</td>
-<td><a href="https://github.com/kokeb-labs-drivers/driver-dynamixel/blob/9c5eba8285fa2bddb81da953b474c16c52c13a14/inc/dynamixel_tables.hpp"><code>inc/dynamixel_tables.hpp</code></a></td>
+<td><a href="https://github.com/kokeb-labs-drivers/driver-dynamixel/blob/cf3beab08f17d6e2c1a871cb691707e715580427/inc/dynamixel_tables.hpp"><code>inc/dynamixel_tables.hpp</code></a></td>
 <td>The register table of each family, the 47 model numbers, units, the baud schemes, indirect addresses</td>
 </tr>
 <tr>
 <td>Types</td>
-<td><a href="https://github.com/kokeb-labs-drivers/driver-dynamixel/blob/9c5eba8285fa2bddb81da953b474c16c52c13a14/inc/dynamixel_types.hpp"><code>inc/dynamixel_types.hpp</code></a></td>
+<td><a href="https://github.com/kokeb-labs-drivers/driver-dynamixel/blob/cf3beab08f17d6e2c1a871cb691707e715580427/inc/dynamixel_types.hpp"><code>inc/dynamixel_types.hpp</code></a></td>
 <td><code>Error</code>, <code>Result&lt;T&gt;</code>, <code>Config</code> and its presets, <code>Feedback</code>, <code>DeviceReply</code>, <code>Stats</code>, <code>Validate()</code></td>
 </tr>
 <tr>
 <td>Port contract</td>
-<td><a href="https://github.com/kokeb-labs-drivers/driver-dynamixel/blob/9c5eba8285fa2bddb81da953b474c16c52c13a14/inc/dynamixel_uart_interface.hpp"><code>inc/dynamixel_uart_interface.hpp</code></a></td>
+<td><a href="https://github.com/kokeb-labs-drivers/driver-dynamixel/blob/cf3beab08f17d6e2c1a871cb691707e715580427/inc/dynamixel_uart_interface.hpp"><code>inc/dynamixel_uart_interface.hpp</code></a></td>
 <td>The CRTP base, the <code>UartPort</code> concept, the bus requirements</td>
 </tr>
 <tr>
@@ -1095,7 +1095,7 @@ including why there is no non-blocking API.</p>
 </tr>
 <tr>
 <td>Kconfig layer</td>
-<td><a href="https://github.com/kokeb-labs-drivers/driver-dynamixel/blob/9c5eba8285fa2bddb81da953b474c16c52c13a14/inc/dynamixel_kconfig.hpp"><code>inc/dynamixel_kconfig.hpp</code></a></td>
+<td><a href="https://github.com/kokeb-labs-drivers/driver-dynamixel/blob/cf3beab08f17d6e2c1a871cb691707e715580427/inc/dynamixel_kconfig.hpp"><code>inc/dynamixel_kconfig.hpp</code></a></td>
 <td>Optional: a <code>Config</code> from ESP-IDF menuconfig</td>
 </tr>
 </tbody>
@@ -1112,6 +1112,28 @@ including why there is no non-blocking API.</p>
 <p>Participants, left to right: Your code, DYNAMIXEL<Port> and Your port. The steps run from top to bottom. Your code sends ReadRegister({1, X430}, PresentPosition) to DYNAMIXEL<Port>. A note over DYNAMIXEL<Port> says: table lookup: address 132, 4 bytes. DYNAMIXEL<Port> sends Write(instruction packet) to Your port. Your port returns true (last stop bit sent) to DYNAMIXEL<Port>. DYNAMIXEL<Port> sends Read(buffer, max, reply_timeout_us) to Your port. Your port returns n bytes to DYNAMIXEL<Port>. A note over DYNAMIXEL<Port> says: Scan: header, length, instruction, CRC-16. A note over DYNAMIXEL<Port> says: error byte, ID, parameter count. DYNAMIXEL<Port> returns Result<int32_t>{2048, Ok} to Your code.</p>
 <p>Drawn from: <a href="../model/one-call-through-the-layers.seq.yml"><code>docs/model/one-call-through-the-layers.seq.yml</code></a>.</p>
 </details>
+<details class="kb-figure-steps">
+<summary>Step through this figure</summary>
+<div class="kb-walk">
+<ol class="kb-stack" id="kb-seq-one-call-through-the-layers-1" aria-label="Participants of the figure">
+<li data-layer="app"><span><b>Your code</b></span></li>
+<li data-layer="core"><span><b>DYNAMIXEL&lt;Port&gt;</b></span></li>
+<li data-layer="port"><span><b>Your port</b></span></li>
+</ol>
+<div class="kb-tour" data-stack="kb-seq-one-call-through-the-layers-1">
+<div class="kb-tour__step" data-layer="app core"><p><strong>Your code</strong> calls <strong>DYNAMIXEL&lt;Port&gt;</strong>: <code>ReadRegister({1, X430}, PresentPosition)</code></p></div>
+<div class="kb-tour__step" data-layer="core port"><p><strong>DYNAMIXEL&lt;Port&gt;</strong> and <strong>Your port</strong>: table lookup: address 132, 4 bytes</p></div>
+<div class="kb-tour__step" data-layer="core port"><p><strong>DYNAMIXEL&lt;Port&gt;</strong> calls <strong>Your port</strong>: <code>Write(instruction packet)</code></p></div>
+<div class="kb-tour__step" data-layer="port core"><p><strong>Your port</strong> answers <strong>DYNAMIXEL&lt;Port&gt;</strong> with <code>true (last stop bit sent)</code></p></div>
+<div class="kb-tour__step" data-layer="core port"><p><strong>DYNAMIXEL&lt;Port&gt;</strong> calls <strong>Your port</strong>: <code>Read(buffer, max, reply_timeout_us)</code></p></div>
+<div class="kb-tour__step" data-layer="port core"><p><strong>Your port</strong> answers <strong>DYNAMIXEL&lt;Port&gt;</strong> with <code>n bytes</code></p></div>
+<div class="kb-tour__step" data-layer="core port"><p><strong>DYNAMIXEL&lt;Port&gt;</strong> and <strong>Your port</strong>: Scan: header, length, instruction, CRC-16</p></div>
+<div class="kb-tour__step" data-layer="core port"><p><strong>DYNAMIXEL&lt;Port&gt;</strong> and <strong>Your port</strong>: error byte, ID, parameter count</p></div>
+<div class="kb-tour__step" data-layer="core app"><p><strong>DYNAMIXEL&lt;Port&gt;</strong> answers <strong>Your code</strong> with <code>Result&lt;int32_t&gt;{2048, Ok}</code></p></div>
+</div>
+</div>
+</details>
+
 <p>A transaction is one <code>Write()</code> of the whole packet, then one or more <code>Read()</code> calls until a complete, valid status
 packet is in the buffer or a deadline passes. A ping or a read that fails for a bad or missing reply is repeated up
 to <code>Config::retries</code> times; a write is never repeated, because a write whose reply was lost may have been carried
@@ -1165,23 +1187,23 @@ and the task decides what blocks.</p>
 <tbody>
 <tr>
 <td>The public API</td>
-<td><a href="https://github.com/kokeb-labs-drivers/driver-dynamixel/blob/9c5eba8285fa2bddb81da953b474c16c52c13a14/inc/dynamixel.hpp"><code>inc/dynamixel.hpp</code></a></td>
+<td><a href="https://github.com/kokeb-labs-drivers/driver-dynamixel/blob/cf3beab08f17d6e2c1a871cb691707e715580427/inc/dynamixel.hpp"><code>inc/dynamixel.hpp</code></a></td>
 </tr>
 <tr>
 <td>How a call is implemented</td>
-<td><a href="https://github.com/kokeb-labs-drivers/driver-dynamixel/blob/9c5eba8285fa2bddb81da953b474c16c52c13a14/src/dynamixel.ipp"><code>src/dynamixel.ipp</code></a></td>
+<td><a href="https://github.com/kokeb-labs-drivers/driver-dynamixel/blob/cf3beab08f17d6e2c1a871cb691707e715580427/src/dynamixel.ipp"><code>src/dynamixel.ipp</code></a></td>
 </tr>
 <tr>
 <td>The packets and the reply search</td>
-<td><a href="https://github.com/kokeb-labs-drivers/driver-dynamixel/blob/9c5eba8285fa2bddb81da953b474c16c52c13a14/inc/dynamixel_protocol.hpp"><code>inc/dynamixel_protocol.hpp</code></a>, <a href="../protocol/">Protocol</a></td>
+<td><a href="https://github.com/kokeb-labs-drivers/driver-dynamixel/blob/cf3beab08f17d6e2c1a871cb691707e715580427/inc/dynamixel_protocol.hpp"><code>inc/dynamixel_protocol.hpp</code></a>, <a href="../protocol/">Protocol</a></td>
 </tr>
 <tr>
 <td>The registers of a family</td>
-<td><a href="https://github.com/kokeb-labs-drivers/driver-dynamixel/blob/9c5eba8285fa2bddb81da953b474c16c52c13a14/inc/dynamixel_tables.hpp"><code>inc/dynamixel_tables.hpp</code></a>, <a href="../control-tables/">Control tables</a></td>
+<td><a href="https://github.com/kokeb-labs-drivers/driver-dynamixel/blob/cf3beab08f17d6e2c1a871cb691707e715580427/inc/dynamixel_tables.hpp"><code>inc/dynamixel_tables.hpp</code></a>, <a href="../control-tables/">Control tables</a></td>
 </tr>
 <tr>
 <td>The port contract</td>
-<td><a href="https://github.com/kokeb-labs-drivers/driver-dynamixel/blob/9c5eba8285fa2bddb81da953b474c16c52c13a14/inc/dynamixel_uart_interface.hpp"><code>inc/dynamixel_uart_interface.hpp</code></a></td>
+<td><a href="https://github.com/kokeb-labs-drivers/driver-dynamixel/blob/cf3beab08f17d6e2c1a871cb691707e715580427/inc/dynamixel_uart_interface.hpp"><code>inc/dynamixel_uart_interface.hpp</code></a></td>
 </tr>
 </tbody>
 </table>
@@ -1308,7 +1330,7 @@ and the task decides what blocks.</p>
   
       <script src="../assets/javascripts/bundle.c21346df.min.js"></script>
       
-    <script>
+    <script defer src="../assets/kokeb/kb-learn.js"></script><script>
     (function () {
       function fix() {
         var buttons = document.querySelectorAll(".md-version__current");
