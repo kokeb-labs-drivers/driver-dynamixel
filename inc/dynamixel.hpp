@@ -39,10 +39,13 @@ namespace detail {
 // Optional hooks: a `Declares*` concept only tests the name, the `Has*` concept the exact
 // signature, `noexcept` and the result type; the driver rejects a hook that is declared but does
 // not match (KB-CPP20-007).
+// The address finds a hook with any parameters; the call finds an overloaded one, whose address
+// alone is ambiguous.
 
 /// The port declares something called `SetBaudRate`.
 template <typename Port>
-concept DeclaresSetBaudRate = requires(Port& port) { port.SetBaudRate(1_u32); };
+concept DeclaresSetBaudRate =
+    requires { &Port::SetBaudRate; } || requires(Port& port) { port.SetBaudRate(1_u32); };
 
 /// The port reconfigures its UART: `bool SetBaudRate(uint32_t baud) noexcept`.
 template <typename Port>
@@ -51,7 +54,8 @@ concept HasSetBaudRate =
 
 /// The port declares something called `Log`.
 template <typename Port>
-concept DeclaresLog = requires(Port& port) { port.Log(LogLevel::Info, ""); };
+concept DeclaresLog =
+    requires { &Port::Log; } || requires(Port& port) { port.Log(LogLevel::Info, ""); };
 
 /// The port takes log lines: `void Log(LogLevel, const char* message) noexcept`.
 template <typename Port>
