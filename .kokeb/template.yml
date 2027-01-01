@@ -16,4 +16,8 @@ author: "Kokeb Labs"
 license: "MIT"
 datasheet: "https://emanual.robotis.com/docs/en/dxl/protocol2/"
 platforms: [host, esp32]
-local: []
+local:
+  - path: .github/workflows/ci-mutation.yml
+    reason: "the mutation run is a check of the CI gate at the standard level"
+  - path: .github/workflows/ci.yml
+    reason: "calls the mutation workflow and requires it in the gate"
