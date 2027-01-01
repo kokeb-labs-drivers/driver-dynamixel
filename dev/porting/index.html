@@ -82,7 +82,7 @@
     
       
     
-    <link rel="preload" as="font" type="font/woff2" crossorigin href="../assets/kokeb/plex-sans-400.woff2">
+    <link rel="preload" as="font" type="font/woff2" crossorigin href="../assets/kokeb/kb-sans-400.woff2">
   <link rel="stylesheet" media="print" onload="this.media='all'" href="../assets/kokeb/fonts-2.css">
   <noscript><link rel="stylesheet" href="../assets/kokeb/fonts-2.css"></noscript>
 
@@ -1156,7 +1156,7 @@ page lists the hooks, the rules a port follows and how to check it.</p>
 <!-- /generated -->
 
 <p>The driver never calls your SDK. It calls hooks on a class you derive from <code>dynamixel::UartInterface&lt;Self&gt;</code> (in
-<a href="https://github.com/kokeb-labs-drivers/driver-dynamixel/blob/2d9f7a3778c7ac1bcc11720b6d77e130391eedb5/inc/dynamixel_uart_interface.hpp"><code>inc/dynamixel_uart_interface.hpp</code></a>). The base uses CRTP and declares no hook
+<a href="https://github.com/kokeb-labs-drivers/driver-dynamixel/blob/8adab6cc4c6b65066747a7ab391dbe320a64eade/inc/dynamixel_uart_interface.hpp"><code>inc/dynamixel_uart_interface.hpp</code></a>). The base uses CRTP and declares no hook
 itself; the driver template is constrained by the <code>dynamixel::UartPort</code> concept, so calls are resolved at compile
 time (no virtual functions, nothing to allocate) and a missing or misdeclared hook is a compile error at the point
 of use.</p>
@@ -1263,7 +1263,7 @@ of use.</p>
 </ul>
 <h2 id="bus-requirements">Bus requirements<a class="headerlink" href="#bus-requirements" title="Permanent link">&para;</a></h2>
 <p>The driver states what the servos need from the line as <code>constexpr</code> values in
-<a href="https://github.com/kokeb-labs-drivers/driver-dynamixel/blob/2d9f7a3778c7ac1bcc11720b6d77e130391eedb5/inc/dynamixel_uart_interface.hpp"><code>inc/dynamixel_uart_interface.hpp</code></a> (handbook KB-CPP-123). Check your port's
+<a href="https://github.com/kokeb-labs-drivers/driver-dynamixel/blob/8adab6cc4c6b65066747a7ab391dbe320a64eade/inc/dynamixel_uart_interface.hpp"><code>inc/dynamixel_uart_interface.hpp</code></a> (handbook KB-CPP-123). Check your port's
 settings against them with <code>static_assert</code>, as the ESP32 port does:</p>
 <table>
 <thead>
@@ -1406,14 +1406,14 @@ reconfiguration. The <a href="../testing/">compile-fail tests</a> check this.</p
 <p>Every port lives with its example, in <code>examples/&lt;platform&gt;/</code>; the driver has none. <a href="../platforms/">Platforms</a> lists
 them and how to add one.</p>
 <ul>
-<li><a href="https://github.com/kokeb-labs-drivers/driver-dynamixel/blob/2d9f7a3778c7ac1bcc11720b6d77e130391eedb5/examples/host/host_dynamixel_port.hpp"><code>examples/host/host_dynamixel_port.hpp</code></a>: any PC, against a simulated
+<li><a href="https://github.com/kokeb-labs-drivers/driver-dynamixel/blob/8adab6cc4c6b65066747a7ab391dbe320a64eade/examples/host/host_dynamixel_port.hpp"><code>examples/host/host_dynamixel_port.hpp</code></a>: any PC, against a simulated
   bus. Start from it for a host build or a test bench; it is also the smallest complete port.</li>
-<li><a href="https://github.com/kokeb-labs-drivers/driver-dynamixel/blob/2d9f7a3778c7ac1bcc11720b6d77e130391eedb5/examples/esp32/main/esp32_dynamixel_port.hpp"><code>examples/esp32/main/esp32_dynamixel_port.hpp</code></a>: ESP-IDF, the UART
+<li><a href="https://github.com/kokeb-labs-drivers/driver-dynamixel/blob/8adab6cc4c6b65066747a7ab391dbe320a64eade/examples/esp32/main/esp32_dynamixel_port.hpp"><code>examples/esp32/main/esp32_dynamixel_port.hpp</code></a>: ESP-IDF, the UART
   in RS-485 half-duplex mode with both hooks. Start from it for any ESP-IDF target. Not verified on hardware.</li>
 </ul>
 <h2 id="check-your-port">Check your port<a class="headerlink" href="#check-your-port" title="Permanent link">&para;</a></h2>
 <ol>
-<li>Build it: the ports on this page are compiled by the host CI from <a href="https://github.com/kokeb-labs-drivers/driver-dynamixel/blob/2d9f7a3778c7ac1bcc11720b6d77e130391eedb5/tests/docs/my_port.hpp"><code>tests/docs/</code></a>,
+<li>Build it: the ports on this page are compiled by the host CI from <a href="https://github.com/kokeb-labs-drivers/driver-dynamixel/blob/8adab6cc4c6b65066747a7ab391dbe320a64eade/tests/docs/my_port.hpp"><code>tests/docs/</code></a>,
    with the driver instantiated over them.</li>
 <li>Call <code>EnsureInitialized()</code>: <code>Ok</code> proves the UART came up.</li>
 <li>Call <code>Ping()</code> on a servo whose ID you know: <code>Ok</code> proves that writes and reads work and the direction control
@@ -1602,6 +1602,11 @@ same flags as the build.</p>
         }
         return (text ? text + ": table" : "Table") + ", scrolls sideways";
       }
+      function more(w) {
+        var rest = w.scrollWidth - w.clientWidth, left = Math.abs(w.scrollLeft);
+        w.classList.toggle("kb-more-left", rest > 1 && left > 1);
+        w.classList.toggle("kb-more-right", rest > 1 && left < rest - 1);
+      }
       function scrollable() {
         var wraps = document.querySelectorAll(".md-typeset__scrollwrap");
         for (var i = 0; i < wraps.length; i++) {
@@ -1615,6 +1620,7 @@ same flags as the build.</p>
             w.removeAttribute("role");
             w.removeAttribute("aria-label");
           }
+          more(w);
         }
       }
       var timer = 0;
@@ -1622,6 +1628,10 @@ same flags as the build.</p>
       scrollable();
       window.addEventListener("resize", later);
       window.addEventListener("load", later);
+      document.addEventListener("scroll", function (e) {
+        var w = e.target;
+        if (w.classList && w.classList.contains("md-typeset__scrollwrap")) { more(w); }
+      }, {capture: true, passive: true});
       if (window.MutationObserver) {
         new MutationObserver(later).observe(document.body, {childList: true, subtree: true});
       }
