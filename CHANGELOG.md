@@ -13,6 +13,9 @@ version bump (a minor bump before 1.0).
 
 ### Added
 
+- Tests of the register and table values, limits and edges. Mutation testing is now a check of the CI gate at
+  the standard level (80 % kill rate); mutants that cannot change behaviour are listed with their reason in
+  `_config/mutation-equivalents.yml`.
 - DYNAMIXEL bus-master driver: protocol 1.0 and 2.0 over a half-duplex UART, through a UART port you write.
 - Ping, Read, Write, Reg Write, Action, Factory Reset, Reboot, Clear, Control Table Backup, Sync Read, Sync Write,
   Fast Sync Read, Bulk Read, Bulk Write and Fast Bulk Read, with one `DeviceReply` per servo.

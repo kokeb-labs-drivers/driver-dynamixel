@@ -1,0 +1,28 @@
+---
+# Mutants that cannot change what the unit tests observe, each with its reason (ci-tools ru-mutation,
+# `equivalents_file`). An id that no longer matches a mutant fails the run: remove it with the code.
+equivalent:
+  - id: m-3c370fc023cc
+    reason: "dynamixel.hpp:48 lcr-or: edits a compile-time constraint: every program that still compiles is unchanged; what it must reject is checked by tests/compile_fail, which the mutation run does not build"
+  - id: m-c8f6947e444c
+    reason: "dynamixel.hpp:58 lcr-or: edits a compile-time constraint: every program that still compiles is unchanged; what it must reject is checked by tests/compile_fail, which the mutation run does not build"
+  - id: m-0b810b7475ec
+    reason: "dynamixel.hpp:164 ror-le: edits a static_assert that still holds: no code is generated from it"
+  - id: m-258b25db3781
+    reason: "dynamixel.hpp:164 const: edits a static_assert that still holds: no code is generated from it"
+  - id: m-b2f238f1972b
+    reason: "dynamixel.hpp:164 lcr-and: edits a static_assert that still holds: no code is generated from it"
+  - id: m-bc4a18f61227
+    reason: "dynamixel_detail.hpp:187 lcr-and: edits a compile-time constraint: every program that still compiles is unchanged; what it must reject is checked by tests/compile_fail, which the mutation run does not build"
+  - id: m-03300f776035
+    reason: "dynamixel_detail.hpp:256 ror-gt: edits a compile-time constraint: every program that still compiles is unchanged; what it must reject is checked by tests/compile_fail, which the mutation run does not build"
+  - id: m-0404eb77a0db
+    reason: "dynamixel_detail.hpp:256 ror-lt: edits a compile-time constraint: every program that still compiles is unchanged; what it must reject is checked by tests/compile_fail, which the mutation run does not build"
+  - id: m-cc96150ed580
+    reason: "dynamixel_detail.hpp:256 const: edits a compile-time constraint: every program that still compiles is unchanged; what it must reject is checked by tests/compile_fail, which the mutation run does not build"
+  - id: m-f9175eb25517
+    reason: "dynamixel_detail.hpp:256 const: edits a compile-time constraint: every program that still compiles is unchanged; what it must reject is checked by tests/compile_fail, which the mutation run does not build"
+  - id: m-203b52ae1cac
+    reason: "dynamixel_protocol.hpp:562 const: edits a static_assert that still holds: no code is generated from it"
+  - id: m-da86c386d2b5
+    reason: "dynamixel_uart_interface.hpp:102 lcr-and: edits a compile-time constraint: every program that still compiles is unchanged; what it must reject is checked by tests/compile_fail, which the mutation run does not build"

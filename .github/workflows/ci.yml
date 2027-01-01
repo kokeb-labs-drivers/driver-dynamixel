@@ -60,7 +60,7 @@ jobs:
           fi
           skippable=""
           if [ "$code" = false ]; then
-            skippable="host-tests quality cross misra lint"
+            skippable="host-tests quality cross misra lint mutation"
             skippable="$skippable esp32"
           fi
           { echo "code=$code"; echo "skippable=$skippable"; } >> "$GITHUB_OUTPUT"
@@ -111,6 +111,17 @@ jobs:
     permissions:
       contents: read
 
+  mutation:
+    name: Mutation
+    needs: changes
+    if: needs.changes.outputs.code == 'true'
+    uses: ./.github/workflows/ci-mutation.yml
+    permissions:
+      contents: read
+    with:
+      changed_only: ${{ github.event_name == 'pull_request' }}
+      base_ref: ${{ github.event.pull_request.base.sha || '' }}
+
   lint:
     name: C++ lint
     needs: changes
@@ -148,6 +159,7 @@ jobs:
       - docs
       - lint
       - misra
+      - mutation
       - checks
       - sbom
     if: always()

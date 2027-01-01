@@ -174,6 +174,7 @@ fails when a value is over the limits of this repository's assurance level, `hig
 | Line coverage | GCC 14 `--coverage -O0`, every CTest, gcovr 8.7 `--merge-lines` (a template's lines count once across its instances), `--exclude-unreachable-branches --exclude-throw-branches` | at least 85 % |
 | Branch coverage | same run | at least 75 % |
 | MC/DC | GCC `-fcondition-coverage`, same run | measured, not gated at `high` (100 % at `safety`) |
+| Mutation kill rate | ci-tools `ru-mutation`, generated one-edit mutants of `inc/` and `src/`, unit tests only; equivalents in `_config/mutation-equivalents.yml` | at least 80 % |
 | Sanitizers | Clang, `-fsanitize=address,undefined -fno-sanitize-recover=all`, every CTest | no report |
 | Fuzzing | libFuzzer with ASan and UBSan, 120 s per target | no broken promise |
 
